@@ -186,7 +186,7 @@ ul li a, span {
 
 footer {
   color:white;
-  margin-top:-50px;
+  margin-top:130px;
   font-size:75%;
   display:flex;
   justify-content: right;
@@ -212,7 +212,7 @@ footer {
   cursor:pointer;
 }
 #discord sub {
-  font-size:10px;
+  font-size:15px;
 }
 
 @font-face {
@@ -294,6 +294,7 @@ footer {
 
 #bgaudioicon {
   height:50px;
+  margin-left:3px;
 }
 
 #discordicon {
@@ -335,3 +336,27 @@ input[type="range"] {
     }
 }
 
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  width: max-content;
+  max-width: 90%;
+  padding: 10px 20px;
+  color: white;
+  background: black;
+  border: 1px solid grey;
+  border-radius: 10px;
+  font-family: "Determination Mono", monospace;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px);
+  transition: opacity 300ms, transform 300ms, visibility 300ms;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
