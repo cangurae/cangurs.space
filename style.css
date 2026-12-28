@@ -323,7 +323,7 @@ input[type="range"] {
 
 @media (max-width: 750px) {
   #audio {
-    width: 25em;
+    width: 20em;
     align-self: center;
     height: auto;
     text-wrap:wrap;
