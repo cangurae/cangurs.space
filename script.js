@@ -1,5 +1,5 @@
 const audio = new Audio('files/bgaudio.mp3');
-audio.volume = 0.12;
+audio.volume = 0.45;
 
 audio.addEventListener('ended', () => {
     document.getElementById('play').src = '/files/play.png';
@@ -21,9 +21,22 @@ function hideOverlay() {
     }, { once: true });
 }
 
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
 function discord() {
-    navigator.clipboard.writeText('490557374893916174');
-    alert('Copied user ID to clipboard!');
+    const id = '490557374893916174';
+    navigator.clipboard.writeText(id)
+        .then(() => showToast('Copied user ID to clipboard!'))
+        .catch(() => showToast('Could not copy. My ID: ' + id));
 }
 
 function muteplay() {
@@ -37,8 +50,6 @@ function muteplay() {
         przycisk.src = "/files/play.png";
     }
 }
-
-
 
 function setVolume(val) {
     audio.volume = val
